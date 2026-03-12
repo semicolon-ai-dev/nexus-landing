@@ -1,12 +1,28 @@
 'use client'
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 
 export function Hero() {
+  const [email, setEmail]     = useState('')
+  const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!email.includes('@')) return
+    setLoading(true)
+    setTimeout(() => {
+      setLoading(false)
+      setSubmitted(true)
+    }, 800)
+  }
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-violet-950/30 via-transparent to-transparent" />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-violet-600/10 blur-[120px] rounded-full" />
+    <section id="hero" className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden pt-16">
+      {/* Background glows */}
+      <div className="absolute inset-0 bg-gradient-to-b from-violet-950/30 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-violet-600/10 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#030712] to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
         <motion.div
@@ -23,7 +39,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-6xl md:text-8xl font-black tracking-tighter mb-6 bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent"
+          className="text-6xl md:text-8xl font-black tracking-tighter mb-6 bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent leading-none pb-2"
         >
           Ship faster.<br />Break nothing.
         </motion.h1>
@@ -39,28 +55,78 @@ export function Hero() {
           zero-downtime deploys.
         </motion.p>
 
+        {/* Waitlist form */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          className="mb-6"
         >
-          <button className="bg-white text-zinc-950 font-bold px-8 py-4 rounded-2xl hover:bg-zinc-100 transition-all hover:scale-105 text-lg">
-            Get started free
-          </button>
-          <button className="bg-white/5 border border-white/10 text-white font-bold px-8 py-4 rounded-2xl hover:bg-white/10 transition-all text-lg">
-            View demo →
-          </button>
+          {submitted ? (
+            <div className="inline-flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-2xl px-8 py-4 text-lg font-bold">
+              <span className="text-2xl">🎉</span>
+              You&apos;re on the list! We&apos;ll be in touch.
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="your@email.com"
+                required
+                className="flex-1 bg-white/5 border border-white/10 text-white placeholder-zinc-600 rounded-2xl px-5 py-4 text-base outline-none focus:border-violet-500/50 focus:bg-white/8 transition-all"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="bg-white text-zinc-950 font-bold px-8 py-4 rounded-2xl hover:bg-zinc-100 transition-all hover:scale-105 disabled:opacity-60 disabled:scale-100 whitespace-nowrap"
+              >
+                {loading ? 'Joining...' : 'Join waitlist →'}
+              </button>
+            </form>
+          )}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center mb-6"
+        >
+          <a href="#features"
+            className="bg-white/5 border border-white/10 text-white font-bold px-8 py-4 rounded-2xl hover:bg-white/10 transition-all text-lg inline-block">
+            See how it works →
+          </a>
         </motion.div>
 
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="mt-6 text-sm text-zinc-600"
+          className="text-sm text-zinc-600"
         >
           No credit card required · Free forever plan · SOC2 compliant
         </motion.p>
+
+        {/* Social proof numbers */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto border-t border-white/5 pt-10"
+        >
+          {[
+            { n: '12k+',  label: 'Engineers' },
+            { n: '98%',   label: 'Uptime' },
+            { n: '< 2s',  label: 'Review time' },
+          ].map(s => (
+            <div key={s.label} className="text-center">
+              <p className="text-2xl font-black text-white">{s.n}</p>
+              <p className="text-xs text-zinc-600 mt-1 uppercase tracking-widest font-bold">{s.label}</p>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   )

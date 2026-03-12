@@ -1,3 +1,4 @@
+import { Navbar } from '@/components/Navbar'
 import { Hero } from '@/components/Hero'
 import { Features } from '@/components/Features'
 import { Pricing } from '@/components/Pricing'
@@ -8,6 +9,7 @@ import { Footer } from '@/components/Footer'
 export default function Home() {
   return (
     <main className="bg-[#030712] min-h-screen text-white overflow-x-hidden">
+      <Navbar />
       <Hero />
       <Features />
       <Pricing />
