@@ -1,34 +1,17 @@
 'use client'
 import { motion } from 'framer-motion'
-
-const items = [
-  {
-    quote: 'Nexus cut our PR review time by 80%. It caught 3 critical security issues in the first week alone.',
-    name: 'Sarah Chen', role: 'CTO @ Pulse Analytics',
-    avatar: 'SC', color: 'bg-violet-500',
-  },
-  {
-    quote: "We shipped our entire v2 rewrite in 6 weeks instead of 6 months. I can't imagine going back.",
-    name: 'Marcus Webb', role: 'Lead Engineer @ Forma',
-    avatar: 'MW', color: 'bg-blue-500',
-  },
-  {
-    quote: 'The AI context awareness is scary good. It understands our domain-specific patterns better than some of our juniors.',
-    name: 'Priya Nair', role: 'VP Engineering @ Stackwise',
-    avatar: 'PN', color: 'bg-emerald-500',
-  },
-]
+import { TESTIMONIALS } from '@/lib/content'
 
 export function Testimonials() {
   return (
     <section className="py-32 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <p className="text-violet-400 text-sm font-bold uppercase tracking-widest mb-3">Social proof</p>
-          <h2 className="text-4xl font-black tracking-tighter">Loved by engineering teams</h2>
+          <p className="text-violet-400 text-sm font-bold uppercase tracking-widest mb-3">{TESTIMONIALS.eyebrow}</p>
+          <h2 className="text-4xl font-black tracking-tighter">{TESTIMONIALS.headline}</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
-          {items.map((t, i) => (
+          {TESTIMONIALS.items.map((t, i) => (
             <motion.div
               key={t.name}
               initial={{ opacity: 0, y: 20 }}
